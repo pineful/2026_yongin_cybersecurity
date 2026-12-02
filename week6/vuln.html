@@ -597,6 +597,9 @@ b,strong{font-weight:700}
 .layer b{font-size:12.5px}
 .layer span{font-family:var(--mono);font-size:12px;color:var(--mut)}
 .layer.key{border-color:var(--ink);background:var(--acc-l)}
+.layers-cols{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vm-col{display:flex;flex-direction:column;gap:5px}
+.vm-col .layer{height:100%}
 .stacks h3{margin-bottom:2px}
 
 /* ===== 사건 흐름 ===== */
@@ -1871,9 +1874,16 @@ b,strong{font-weight:700}
   <section>
     <h3>각자 OS를 통째로</h3><p class="hsub">하이퍼바이저 · VMware</p>
     <div class="layers">
-      <div class="layer"><b>앱</b><span class="mono">A</span></div>
-      <div class="layer"><b>게스트 OS</b><span class="mono">전체 부팅</span></div>
-      <div class="layer"><b>게스트 OS</b><span class="mono">전체 부팅</span></div>
+      <div class="layers-cols">
+        <div class="vm-col">
+          <div class="layer"><b>앱</b><span class="mono">A</span></div>
+          <div class="layer"><b>게스트 OS</b><span class="mono">전체 부팅</span></div>
+        </div>
+        <div class="vm-col">
+          <div class="layer"><b>앱</b><span class="mono">B</span></div>
+          <div class="layer"><b>게스트 OS</b><span class="mono">전체 부팅</span></div>
+        </div>
+      </div>
       <div class="layer key"><b>하이퍼바이저</b><span class="mono">VMware</span></div>
       <div class="layer"><b>호스트 OS · 하드웨어</b><span class="mono">물리 PC</span></div>
     </div>
@@ -1881,8 +1891,10 @@ b,strong{font-weight:700}
   <section>
     <h3>OS를 나눠 쓰고 앱만 격리</h3><p class="hsub">컨테이너 · Docker</p>
     <div class="layers">
-      <div class="layer"><b>앱</b><span class="mono">A</span></div>
-      <div class="layer"><b>앱</b><span class="mono">B</span></div>
+      <div class="layers-cols">
+        <div class="layer"><b>앱</b><span class="mono">A</span></div>
+        <div class="layer"><b>앱</b><span class="mono">B</span></div>
+      </div>
       <div class="layer key"><b>Docker Engine</b><span class="mono">이미지 · 컨테이너</span></div>
       <div class="layer"><b>호스트 OS</b><span class="mono">커널 공유</span></div>
       <div class="layer"><b>하드웨어</b><span class="mono">물리 PC</span></div>
