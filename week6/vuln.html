@@ -752,7 +752,8 @@ b,strong{font-weight:700}
 .cells .n{font-size:17px}
 .cells .d{font-size:13.5px}
 .cells .k{font-size:12px;letter-spacing:.04em}
-.cells .tag{font-size:12px}
+.cells .tag{position:static;transform:none;background:transparent;padding:6px 0 0;white-space:normal;font-size:12px}
+.lg.narrow .r{grid-template-columns:64px 96px 1fr;gap:14px}
 .duo>section{padding:16px 24px 0 0}
 .duo>section+section{padding:16px 0 0 24px}
 .duo .sub{font-size:12px}
@@ -898,6 +899,34 @@ b,strong{font-weight:700}
 @media (prefers-reduced-motion:reduce){.on .stairs.stagger .stair{animation:none!important}}
 
 .cover .sub{max-width:560px}
+
+/* ===== 12/02 전수검수 보정 ===== */
+/* .tl 마지막 주차 줄을 칸 아래에 맞춘다(설명 줄 수가 달라도 바닥선 정렬) */
+.tl>div{display:flex;flex-direction:column}
+.tl .w{margin-top:auto;padding-top:6px}
+/* 계단: 네 칸이 폭을 균등하게 채운다 */
+.stairs .stair{flex:1 1 0;min-width:0}
+/* 폭발 반경: 동심원 3단계 + 각 원 안 라벨 */
+.radius{min-width:0}
+.rwrap{display:flex;gap:20px;margin-top:6px;align-items:center}
+.rgv{width:248px;height:248px;flex:0 0 248px;display:block}
+.rgv circle{fill:none;stroke:var(--acc)}
+.rgv .c3{stroke-opacity:.3}
+.rgv .c2{stroke-opacity:.55;stroke-dasharray:4 3}
+.rgv .c1{stroke-opacity:1;stroke-width:1.5}
+.rgv .dot{fill:var(--acc);stroke:none}
+.rgv text{text-anchor:middle}
+.rgv .n{font-family:var(--mono);font-size:11px;fill:var(--acc);font-weight:700}
+.rgv .t{font-family:Pretendard;font-size:11.5px;font-weight:700;fill:var(--ink)}
+.rnote{min-width:0}
+.rnote b{display:block;font-size:14px;line-height:1.35}
+.rnote p{margin-top:7px;font-size:12.5px;line-height:1.65;color:var(--mut)}
+
+/* 칸 안 주차 태그를 칸 아래에 맞춘다(S22: 뚫린 곳 세 칸) */
+.cells>*:has(> .tag){display:flex;flex-direction:column}
+.cells .tag{margin-top:auto}
+/* 2교시 소결 3칸: 구분선에 글자가 붙지 않게 왼쪽 여백(S40) */
+.bl-three>div+div{padding-left:18px}
 
 </style>
 </head>
@@ -1204,15 +1233,15 @@ b,strong{font-weight:700}
  </div>
  <div class="three-col">
    <div><span class="mono k">CVE</span><b>번호표</b><p>취약점마다 붙는 고유 번호. <span class="mono">CVE-2011-2523</span>은 vsftpd 2.3.4의 백도어다.</p></div>
-   <div><span class="mono k">CVSS</span><b>등급표</b><p>얼마나 위험한지를 0~10으로 매긴 점수. 같 Score라도 맥락은 다르다.</p></div>
+   <div><span class="mono k">CVSS</span><b>등급표</b><p>얼마나 위험한지를 0~10으로 매긴 점수. 같은 Score라도 맥락은 다르다.</p></div>
    <div><span class="mono k">KEV</span><b>실제 악용 목록</b><p>CISA가 실제로 쓰인 것만 모은 목록. 등급보다 이쪽이 먼저다.</p></div>
  </div>
 </div>
 </div><div class="ft"><span class="src">WEEK 06 · 취약점 진단</span><span class="pg">16 / 57</span></div></section>
 <section class="slide " data-n="17"><div class="hdr"><span><b>취약점 진단</b> · 6주차</span><span class="sec">1교시 · 찾는다</span></div><div class="bd"><h2 class="t rise">403은 막힌 문이 아니라 표지판이다</h2><p class="lead rise">막혔다는 대답은 그 자리에 무언가 있다는 뜻이다. 경로를 그대로 적는 것이 진단이다.</p>
 <div class="body">
- <div class="split300">
-  <div class="lg"><div class="r head"><div>CODE</div><div>뜻</div><div>현장에서</div></div><div class="r"><div class="k">200</div><div class="m">열린다</div><div class="n">페이지가 그대로 온다</div></div><div class="r"><div class="k">301</div><div class="m">옮겨졌다</div><div class="n">새 경로를 따라간다</div></div><div class="r"><div class="k">401</div><div class="m">인증 필요</div><div class="n">계정이 있어야 한다</div></div><div class="r"><div class="k">403</div><div class="m">권한 없음</div><div class="n">경로는 있는데 막혔다</div></div><div class="r"><div class="k">404</div><div class="m">없다</div><div class="n">경로 자체가 없다</div></div></div>
+ <div class="split" style="grid-template-columns:1fr 370px;gap:28px;align-items:start">
+  <div class="lg narrow"><div class="r head"><div>CODE</div><div>뜻</div><div>현장에서</div></div><div class="r"><div class="k">200</div><div class="m">열린다</div><div class="n">페이지가 그대로 온다</div></div><div class="r"><div class="k">301</div><div class="m">옮겨졌다</div><div class="n">새 경로를 따라간다</div></div><div class="r"><div class="k">401</div><div class="m">인증 필요</div><div class="n">계정이 있어야 한다</div></div><div class="r"><div class="k">403</div><div class="m">권한 없음</div><div class="n">경로는 있는데 막혔다</div></div><div class="r"><div class="k">404</div><div class="m">없다</div><div class="n">경로 자체가 없다</div></div></div>
   <div class="mock">
     <div class="bar"><div class="dots"><i></i><i></i><i></i></div><div class="url">http://192.168.81.133:8000/wp-admin/</div></div>
     <div class="win">
@@ -1792,12 +1821,23 @@ b,strong{font-weight:700}
    <div class="c4a"><svg viewBox="0 0 26 12" width="26" height="12" aria-hidden="true" style="display:block"><path d="M1 6h20" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M20 1.6 25 6l-5 4.4" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
    <div class="c4n"><span class="mono">04</span><b>내부 172.17</b><em>같은 망의 다른 컨테이너</em></div>
  </div>
- <div class="split-track" style="margin-top:22px">
+ <div class="split-track" style="margin-top:18px">
    <div class="radius">
-     <div class="rg-k mono">폭발 반경</div>
-     <div class="rings">
-       <span class="r1"></span><span class="r2"></span><span class="r3"></span>
-       <b>하나</b><em>뚫린 하나에서 시작해 같은 호스트 · 같은 망으로 번진다</em>
+     <div class="rg-k mono">폭발 반경 · 뚫린 하나에서 어디까지</div>
+     <div class="rwrap">
+       <svg class="rgv" viewBox="0 0 260 260" role="img" aria-label="폭발 반경 3단계 동심원: 웹쉘 하나, 호스트 2375, 같은 망 172.17">
+         <circle class="c3" cx="130" cy="130" r="118"></circle>
+         <circle class="c2" cx="130" cy="130" r="82"></circle>
+         <circle class="c1" cx="130" cy="130" r="45"></circle>
+         <circle class="dot" cx="130" cy="130" r="3"></circle>
+         <text x="130" y="34"><tspan class="n">03 </tspan><tspan class="t">같은 망 172.17</tspan></text>
+         <text x="130" y="73"><tspan class="n">02 </tspan><tspan class="t">호스트 2375</tspan></text>
+         <text x="130" y="120"><tspan class="n">01 </tspan><tspan class="t">웹쉘 하나</tspan></text>
+       </svg>
+       <div class="rnote">
+         <b>한 칸 뚫리면 반경이 넓어진다</b>
+         <p>웹쉘 하나에서 호스트 Docker API(2375)로, 다시 같은 망 <span class="mono">172.17.0.0/16</span>으로. 각 원 안의 서비스가 다음 칸의 후보다.</p>
+       </div>
      </div>
    </div>
    <div class="track">
